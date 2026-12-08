@@ -1,0 +1,20 @@
+[
+  {
+    "account_id": "acc_main",
+    "name": "Main account",
+    "iban": "FR7616598000010000000000123",
+    "currency": "EUR",
+    "balance": 95030.23,
+    "status": "active",
+    "main": true
+  },
+  {
+    "account_id": "acc_reserve",
+    "name": "Tax & VAT reserve",
+    "iban": "FR7616598000010000000000456",
+    "currency": "EUR",
+    "balance": 12547.0,
+    "status": "active",
+    "main": false
+  }
+]

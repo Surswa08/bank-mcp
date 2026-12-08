@@ -1,0 +1,20 @@
+[project]
+name = "bankmcp"
+version = "0.1.0"
+description = "Banking cash-flow and fraud-detection MCP server + FastAPI + Streamlit"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["bankmcp*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501", "E731"]

@@ -1,0 +1,132 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: bank-mcp - FastAPI + MCP on Lambda (container image) behind CloudFront
+
+Parameters:
+  Stage:
+    Type: String
+    Default: prod
+    AllowedValues: [dev, staging, prod]
+  ApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+    Description: Clients send it as X-API-Key (REST and /mcp).
+  OriginVerify:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+    Description: Secret header CloudFront adds so API Gateway rejects traffic that bypasses CloudFront.
+  DatabaseUrl:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: Optional SQLAlchemy URL (e.g. postgresql+psycopg://...). Empty = read JSON from the S3 data bucket.
+  WebAclArn:
+    Type: String
+    Default: ""
+    Description: Optional AWS WAFv2 web ACL ARN (scope CLOUDFRONT, us-east-1) to attach to the distribution.
+
+Conditions:
+  UseDb: !Not [!Equals [!Ref DatabaseUrl, ""]]
+  UseWaf: !Not [!Equals [!Ref WebAclArn, ""]]
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 1536 # scikit-learn + pandas; the fraud model is fitted once per cold start (~1-2 s)
+    Architectures: [x86_64]
+
+Resources:
+  DataBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Environment:
+        Variables:
+          BANK_ENVIRONMENT: !Ref Stage
+          BANK_DATA_SOURCE: !If [UseDb, db, json]
+          BANK_JSON_PATH: !Sub "s3://${DataBucket}/data"
+          BANK_DATABASE_URL: !If [UseDb, !Ref DatabaseUrl, "sqlite:////tmp/bank.db"]
+          BANK_API_KEY: !Ref ApiKey
+          BANK_ORIGIN_VERIFY: !Ref OriginVerify
+          BANK_CORS_ORIGINS: ""
+      Policies:
+        - S3ReadPolicy: {BucketName: !Ref DataBucket}
+      Events:
+        Root:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: /, Method: ANY}
+        Proxy:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: ANY}
+    Metadata:
+      Dockerfile: deploy/aws/Dockerfile
+      DockerContext: ../..
+      DockerTag: python3.12-v1
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ApiFunction}"
+      RetentionInDays: 30
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "bank-mcp ${Stage}"
+        HttpVersion: http2and3
+        PriceClass: PriceClass_100
+        WebACLId: !If [UseWaf, !Ref WebAclArn, !Ref "AWS::NoValue"]
+        Origins:
+          - Id: api
+            DomainName: !Sub "${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+            OriginCustomHeaders:
+              - {HeaderName: X-Origin-Verify, HeaderValue: !Ref OriginVerify}
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+              OriginReadTimeout: 30
+        DefaultCacheBehavior:
+          TargetOriginId: api
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a7f6a6f12 # Managed-CachingDisabled (banking data is never cached)
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac # Managed-AllViewerExceptHostHeader
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03 # Managed-SecurityHeadersPolicy
+
+Outputs:
+  CloudFrontUrl:
+    Value: !Sub "https://${Distribution.DomainName}"
+  McpUrl:
+    Value: !Sub "https://${Distribution.DomainName}/mcp"
+  DataBucketName:
+    Value: !Ref DataBucket
+  ApiGatewayUrl:
+    Description: Direct URL (rejected with 403 unless the X-Origin-Verify header is present)
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"

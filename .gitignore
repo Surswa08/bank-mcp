@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+.ruff_cache/
+.aws-sam/
+data/bank.db
+*.egg-info/
+.DS_Store
+

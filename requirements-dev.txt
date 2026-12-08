@@ -1,0 +1,4 @@
+-r requirements-ui.txt
+pytest>=8
+ruff>=0.5
+psycopg[binary]>=3.1   # only needed to test against Postgres / RDS
