@@ -1,0 +1,123 @@
+[
+  {
+    "organization_id": "org_001",
+    "legal_name": "Atelier Lumiere SAS",
+    "legal_form": "SAS",
+    "country": "FR",
+    "currency": "EUR",
+    "registration_number": "FR 11 223 344 556",
+    "address": "10 Rue de la Paix, 75002 Paris, France",
+    "contact_email": "finance@atelier-lumiere.example",
+    "phone": "+33 1 55 10 20 30"
+  },
+  {
+    "organization_id": "org_002",
+    "legal_name": "Maison Delacroix SARL",
+    "legal_form": "SARL",
+    "country": "FR",
+    "currency": "EUR",
+    "registration_number": "FR 12 345 678 901",
+    "address": "18 Rue des Carmes, 75005 Paris, France",
+    "contact_email": "finance@maison-delacroix.example",
+    "phone": "+33 1 42 55 01 02"
+  },
+  {
+    "organization_id": "org_003",
+    "legal_name": "Studio Fenix GmbH",
+    "legal_form": "GmbH",
+    "country": "DE",
+    "currency": "EUR",
+    "registration_number": "HRB 123456",
+    "address": "42 Friedrichstrasse, 10117 Berlin, Germany",
+    "contact_email": "finance@studio-fenix.example",
+    "phone": "+49 30 5550 1020"
+  },
+  {
+    "organization_id": "org_004",
+    "legal_name": "Groupe Verdier SA",
+    "legal_form": "SA",
+    "country": "CH",
+    "currency": "CHF",
+    "registration_number": "CHE-123.456.789",
+    "address": "7 Rue du Rhone, 1204 Geneva, Switzerland",
+    "contact_email": "finance@groupe-verdier.example",
+    "phone": "+41 22 555 10 20"
+  },
+  {
+    "organization_id": "org_005",
+    "legal_name": "Nova Retail Ltd",
+    "legal_form": "Ltd",
+    "country": "GB",
+    "currency": "GBP",
+    "registration_number": "12345678",
+    "address": "24 Bishopsgate, London EC2N 4AJ, United Kingdom",
+    "contact_email": "finance@nova-retail.example",
+    "phone": "+44 20 7946 1020"
+  },
+  {
+    "organization_id": "org_006",
+    "legal_name": "Atelier Mercier B.V.",
+    "legal_form": "B.V.",
+    "country": "NL",
+    "currency": "EUR",
+    "registration_number": "NL123456789B01",
+    "address": "15 Keizersgracht, 1015 CX Amsterdam, Netherlands",
+    "contact_email": "finance@atelier-mercier.example",
+    "phone": "+31 20 555 1020"
+  },
+  {
+    "organization_id": "org_007",
+    "legal_name": "Bleu Horizon Inc.",
+    "legal_form": "Inc.",
+    "country": "US",
+    "currency": "USD",
+    "registration_number": "US-DE-1234567",
+    "address": "55 Hudson Street, New York, NY 10013, United States",
+    "contact_email": "finance@bleu-horizon.example",
+    "phone": "+1 212 555 1020"
+  },
+  {
+    "organization_id": "org_008",
+    "legal_name": "Hexa Logistique Pty Ltd",
+    "legal_form": "Pty Ltd",
+    "country": "AU",
+    "currency": "AUD",
+    "registration_number": "ABN 12 345 678 901",
+    "address": "88 George Street, Sydney NSW 2000, Australia",
+    "contact_email": "finance@hexa-logistique.example",
+    "phone": "+61 2 5550 1020"
+  },
+  {
+    "organization_id": "org_009",
+    "legal_name": "Cabinet Lemoine SAS",
+    "legal_form": "SAS",
+    "country": "FR",
+    "currency": "EUR",
+    "registration_number": "FR 98 765 432 109",
+    "address": "11 Place Bellecour, 69002 Lyon, France",
+    "contact_email": "finance@cabinet-lemoine.example",
+    "phone": "+33 4 78 55 10 20"
+  },
+  {
+    "organization_id": "org_010",
+    "legal_name": "Pixel and Co Oy",
+    "legal_form": "Oy",
+    "country": "FI",
+    "currency": "EUR",
+    "registration_number": "FI1234567-8",
+    "address": "16 Aleksanterinkatu, 00100 Helsinki, Finland",
+    "contact_email": "finance@pixel-and-co.example",
+    "phone": "+358 9 5551 020"
+  },
+  {
+    "organization_id": "org_011",
+    "legal_name": "Orion Conseil SL",
+    "legal_form": "SL",
+    "country": "ES",
+    "currency": "EUR",
+    "registration_number": "B-12345678",
+    "address": "9 Calle Serrano, 28001 Madrid, Spain",
+    "contact_email": "finance@orion-conseil.example",
+    "phone": "+34 91 555 1020"
+  }
+]

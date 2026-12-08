@@ -1,0 +1,13 @@
+# Core runtime (API + MCP + services). This is also what the AWS Lambda image installs.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+sqlalchemy>=2.0
+mcp>=1.12,<2        # FastMCP API (mcp 2.x renamed it to MCPServer)
+httpx>=0.27
+mangum>=0.17        # ASGI -> AWS Lambda adapter
+boto3>=1.34         # s3:// data source

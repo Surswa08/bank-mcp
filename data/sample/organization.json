@@ -1,0 +1,11 @@
+{
+  "organization_id": "org_001",
+  "legal_name": "Atelier Lumiere SAS",
+  "legal_form": "SAS",
+  "country": "FR",
+  "currency": "EUR",
+  "registration_number": "FR 11 223 344 556",
+  "address": "10 Rue de la Paix, 75002 Paris, France",
+  "contact_email": "finance@atelier-lumiere.example",
+  "phone": "+33 1 55 10 20 30"
+}
